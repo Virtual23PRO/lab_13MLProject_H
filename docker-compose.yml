@@ -1,0 +1,22 @@
+services:
+  vllm:
+    image: vllm/vllm-openai:latest
+    command: >
+      vllm serve Qwen/Qwen3-1.7B
+      --host 0.0.0.0
+      --port 8000
+      --max-model-len 8192
+    ports:
+      - "8000:8000"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - capabilities: ["gpu"]
+
+mcp_openweather:
+    build: ./mcp_openweather
+    environment:
+      - OPENWEATHER_API_KEY=${OPENWEATHER_API_KEY}
+    ports:
+      - "8001:8001"
